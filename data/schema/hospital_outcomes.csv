@@ -1,0 +1,1 @@
+ambulance_episode_id,hospital_encounter_id,ed_triage_time,ed_abg_time,ed_vbg_time,ed_niv_time,intubation_time,invasive_ventilation_time,icu_admission,respiratory_support_escalation,disposition,outcome_window_hours

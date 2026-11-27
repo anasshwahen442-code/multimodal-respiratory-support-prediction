@@ -16,3 +16,8 @@ data/secure/
 *.edf
 *.dcm
 *.jsonl
+!data/schema/
+!data/schema/*.csv
+!data/synthetic/
+!data/synthetic/README.md
+!data/synthetic/*_synthetic.csv

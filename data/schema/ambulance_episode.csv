@@ -1,0 +1,1 @@
+patient_id,ambulance_episode_id,call_time,first_contact_time,departure_time,arrival_ed_time,transport_duration_min,scene_type,crew_level,receiving_hospital

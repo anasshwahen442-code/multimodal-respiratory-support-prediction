@@ -1,0 +1,3 @@
+patient_id,ambulance_episode_id,call_time,first_contact_time,departure_time,arrival_ed_time,transport_duration_min,scene_type,crew_level,receiving_hospital
+SYN001,E001,2026-01-01T10:00:00,2026-01-01T10:05:00,2026-01-01T10:25:00,2026-01-01T10:55:00,30,home,advanced,SYNTH_HOSP
+SYN002,E002,2026-01-01T11:00:00,2026-01-01T11:03:00,2026-01-01T11:20:00,2026-01-01T11:50:00,30,public,advanced,SYNTH_HOSP
