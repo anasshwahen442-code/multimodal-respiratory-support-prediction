@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research concept or code, please cite the repository."
+title: "Multimodal Prediction of Advanced Respiratory Support During Ambulance Transport"
+type: software
+authors:
+  - family-names: Shawah'en
+    given-names: Anas
+    affiliation: "Jordan"
+version: 0.1.0
+license: MIT
