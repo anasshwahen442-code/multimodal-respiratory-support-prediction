@@ -59,6 +59,10 @@ MIMIC-IV/MIMIC-IV-ED can support a hospital/ED prototype with history, triage, m
 
 This is a research prototype. The output is a risk estimate and explanation for clinician review. It is not a medication recommender, autonomous ventilator controller, or diagnostic replacement. Any future clinical use would require prospective validation, ethics approval, information governance, calibration in the target EMS system, human-factors testing, and local clinical authorisation.
 
+## Synthetic demonstration results
+
+A reproducible runner executes 50 technical experiments on clearly labelled artificial data. The outputs are stored in `results/synthetic_50_pipelines/` and are not clinical findings.
+
 ## Repository structure
 
 ```text
