@@ -1,5 +1,40 @@
 # Multimodal Prediction of Advanced Respiratory Support During Ambulance Transport
 
+**Status: protocol stage (v0.2).** No patient data have been analysed. No clinical performance claim is made.
+
+## Primary research question
+
+Among adults transported by ambulance with acute respiratory compromise, does adding ECG and capnography features to a model built from patient history and routine ambulance observations improve the prediction of advanced respiratory-support escalation (NIV/CPAP/BiPAP, intubation, or invasive ventilation) after a fixed prediction time?
+
+POCUS, lung sounds, and point-of-care blood tests are secondary, exploratory questions.
+
+## Start here
+
+| Document | What it fixes |
+|---|---|
+| [Statistical analysis plan](docs/statistical_analysis_plan.md) | Question, population, prediction time, outcome, models, validation, metrics, sensitivity analyses |
+| [Predictor timing table](docs/predictor_timing_table.csv) | Which variable is available before the prediction time, and which would leak the outcome |
+| [Protocol pipeline](scripts/run_protocol_models.py) and [tests](tests/test_leakage.py) | Leakage validator, M0 to M6 comparison, planted-leakage demo |
+| [Sample-size script](scripts/sample_size_pmsampsize.R) | Required number of patients and events (inputs are placeholders until confirmed from the literature) |
+| [Label and leakage policy](docs/label_and_leakage_policy.md) | Rules for outcome definition and leakage prevention |
+| [Governance](docs/multimodal_governance.md) | What may and may not be committed to this repository |
+
+## Synthetic demonstration (workflow checks only)
+
+`scripts/run_protocol_models.py` runs the seven models of the SAP (M0 to M6) on a synthetic cohort and writes `results/protocol_synthetic/`. It shows the workflow end to end:
+
+- a leakage validator that checks every feature against `docs/predictor_timing_table.csv` before any model is fitted
+- availability of each modality at the prediction time T (results that arrive later are treated as missing)
+- bootstrap optimism-corrected C-statistic, calibration, decision curves, and sensitivity to T
+- a planted-leakage demonstration: the validator rejects it, and bypassing it gives a C-statistic of about 1.0
+
+The synthetic generator plants the relationships (see `src/synth_cohort.py`), so the numbers show that the code works, **not** that any modality helps real patients. Run `pytest` to execute the leakage tests.
+
+## Clinical safety boundary
+
+This is a research prototype. Its output is a risk estimate for clinician review. It is not a medication recommender, an autonomous ventilator controller, or a diagnostic replacement.
+
+
 ## Project purpose
 
 This project proposes an explainable, multimodal clinical decision-support framework to estimate whether a patient will require advanced respiratory support during ambulance transport or early emergency-department care.
@@ -26,17 +61,6 @@ The primary outcome is a clinically defined escalation composite, selected with 
 
 The outcome definition must be fixed before model training. The prediction timestamp must also be fixed, for example: using only information available by 10 minutes after first clinical assessment. Treatment variables given after that timestamp must not leak into the baseline model.
 
-## Suggested model comparisons
-
-- Structured-only baseline.
-- Structured + history + interventions.
-- Structured + ECG/capnography.
-- Structured + POCUS.
-- Structured + lung sounds.
-- Full multimodal model including ABG/VBG where available.
-
-The study will report whether each modality improves discrimination, calibration, subgroup performance, clinical utility, and feasibility—not accuracy alone.
-
 ## Data linkage
 
 The intended linkage is:
@@ -55,31 +79,33 @@ Identifiers must be linked inside a secure approved environment. GitHub must con
 
 MIMIC-IV/MIMIC-IV-ED can support a hospital/ED prototype with history, triage, medications, diagnoses, disposition, admissions and outcomes. They do not by themselves establish that full ambulance monitoring, POCUS, lung sounds, ECG waveforms, or capnography were recorded during transport. A true prehospital validation requires an EMS ePCR/monitor/POCUS/audio dataset linked to ED and hospital outcomes.
 
-## Clinical safety boundary
-
-This is a research prototype. The output is a risk estimate and explanation for clinician review. It is not a medication recommender, autonomous ventilator controller, or diagnostic replacement. Any future clinical use would require prospective validation, ethics approval, information governance, calibration in the target EMS system, human-factors testing, and local clinical authorisation.
-
-## Synthetic demonstration results
-
-A reproducible runner executes 50 technical experiments on clearly labelled artificial data. The outputs are stored in `results/synthetic_50_pipelines/` and are not clinical findings.
-
 ## Repository structure
 
 ```text
 README.md
+docs/statistical_analysis_plan.md
+docs/predictor_timing_table.csv
 docs/project_specification.md
 docs/data_dictionary.md
 docs/label_and_leakage_policy.md
 docs/multimodal_governance.md
 data/schema/*.csv
+scripts/run_protocol_models.py
+scripts/sample_size_pmsampsize.R
 scripts/generate_synthetic_data.py
 scripts/validate_schema.py
+src/synth_cohort.py
+src/timing_validator.py
 src/build_cohort.py
 src/feature_groups.py
 src/README.md
+tests/test_leakage.py
+results/protocol_synthetic/
 notebooks/README.md
 results/README.md
 requirements.txt
+requirements-protocol.txt
+.github/workflows/ci.yml
 run.ps1
 .gitignore
 LICENSE
@@ -88,4 +114,4 @@ CITATION.cff
 
 ## Status
 
-Version 0.1.0: research concept, data contract, synthetic-data demonstration, and linkage/validation scaffold. No clinical performance claim is made.
+Version 0.2.0: protocol stage. The statistical analysis plan is a draft and is not yet frozen. The repository contains the predictor timing table, a leakage validator, a synthetic-data pipeline for the seven models in the plan (M0 to M6), and tests. Sample-size inputs are placeholders until confirmed from the literature. No real patient data have been accessed, and no clinical performance claim is made.

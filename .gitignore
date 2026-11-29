@@ -21,3 +21,8 @@ data/secure/
 !data/synthetic/
 !data/synthetic/README.md
 !data/synthetic/*_synthetic.csv
+
+# Allowed: predictor timing table and synthetic-only protocol results
+!docs/predictor_timing_table.csv
+!results/protocol_synthetic/*.csv
+!results/protocol_synthetic_device_shift/*.csv

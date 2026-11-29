@@ -1,0 +1,9 @@
+model,description,n,events,c_corrected,ci_low,ci_high,optimism,brier_cv,cal_slope_cv,citl_cv
+M0,NEWS2 score (reference),2870,429,0.7551,0.7325,0.778,0.0,,,
+M0b,NEWS2 with SpO2 Scale 2 for COPD patients (reference),2870,429,0.7296,0.706,0.7544,0.0,,,
+M1,Structured observations only,2870,429,0.7782,0.7564,0.8005,0.0039,0.1098,0.9771,0.0024
+M2,Structured + history + interventions before T (routine baseline),2870,429,0.7868,0.7659,0.8097,0.0078,0.1073,1.0679,0.0043
+M3,M2 + ECG + capnography (primary comparison),2870,429,0.7911,0.7702,0.8124,0.0098,0.1069,1.0751,0.0031
+M4,M2 + POCUS,2870,429,0.7862,0.765,0.8083,0.0089,0.1075,1.0958,0.0041
+M5,M2 + lung sounds,2870,429,0.7868,0.7663,0.8086,0.0093,0.107,1.103,0.0023
+M6,M2 + all modalities incl. point-of-care blood gas,2870,429,0.7899,0.7686,0.8112,0.0129,0.1077,1.0406,0.0035

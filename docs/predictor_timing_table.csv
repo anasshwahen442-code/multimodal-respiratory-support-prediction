@@ -1,0 +1,58 @@
+variable,group,modality,source,available_by_T,use,leakage_risk,notes
+age,demographics,structured,ePCR,yes,M1+,low,
+sex,demographics,structured,ePCR,yes,M1+,low,
+SpO2 first reading,observations,structured,ePCR or monitor,yes,M1+,low,Record oxygen status at the time of the reading
+SpO2 trend between T0 and T,observations,structured,monitor,yes,M1+,low,Only readings up to T
+oxygen device,observations,structured,ePCR,yes,M1+,medium,Device in use at T; oxygen started after T is excluded
+oxygen flow or FiO2,observations,structured,ePCR,yes,M1+,medium,Value at T only
+respiratory rate,observations,structured,ePCR or monitor,yes,M1+,low,
+heart rate,observations,structured,ePCR or monitor,yes,M1+,low,
+systolic blood pressure,observations,structured,ePCR,yes,M1+,low,
+temperature,observations,structured,ePCR,yes,M1+,low,
+AVPU or GCS,observations,structured,ePCR,yes,M1+,low,
+work of breathing,observations,structured,ePCR,yes,M1+,low,Define scale in data dictionary
+able to speak full sentences,observations,structured,ePCR,yes,M1+,low,
+accessory muscle use,observations,structured,ePCR,yes,M1+,low,
+cyanosis,observations,structured,ePCR,yes,M1+,low,
+COPD,history,history,pre-episode record,yes,M2+,high,Must NOT come from hospital discharge or ED diagnosis coding
+asthma,history,history,pre-episode record,yes,M2+,high,Same rule as COPD
+heart failure,history,history,pre-episode record,yes,M2+,high,Same rule as COPD
+previous NIV or intubation,history,history,pre-episode record,yes,M2+,medium,Prior episodes only
+home oxygen,history,history,pre-episode record or ePCR,yes,M2+,low,
+smoking status,history,history,ePCR,yes,M2+,low,
+previous ICU admission,history,history,pre-episode record,yes,M2+,medium,Prior admissions only
+home inhaled therapy,history,history,ePCR,yes,M2+,low,Medication list as recorded before the episode
+oxygen therapy given before T,interventions,interventions,ePCR,conditional,M2+,high,Only if given before T; record time
+bronchodilator given before T,interventions,interventions,ePCR,conditional,M2+,high,Only if given before T; record time
+steroid given before T,interventions,interventions,ePCR,conditional,M2+,high,Only if given before T; record time
+ECG rhythm,ECG,ECG,monitor,conditional,M3+,low,Only if recorded by T
+ECG heart rate,ECG,ECG,monitor,conditional,M3+,low,
+ECG ischaemia features,ECG,ECG,monitor,conditional,M3+,low,Define criteria in data dictionary
+EtCO2 first value,capnography,capnography,monitor,conditional,M3+,low,Only if applied by T; sampling method recorded
+capnography waveform pattern,capnography,capnography,monitor,conditional,M3+,low,Waveform quality recorded
+EtCO2 trend between T0 and T,capnography,capnography,monitor,conditional,M3+,low,Only readings up to T
+lung sliding absent,POCUS,POCUS,POCUS record,conditional,M4+,low,Only if scan done by T; record operator level and image quality
+B-lines,POCUS,POCUS,POCUS record,conditional,M4+,low,Same rule as above
+pleural effusion,POCUS,POCUS,POCUS record,conditional,M4+,low,Same rule as above
+consolidation,POCUS,POCUS,POCUS record,conditional,M4+,low,Same rule as above
+LV function category,POCUS,POCUS,POCUS record,conditional,M4+,low,Same rule as above
+IVC assessment,POCUS,POCUS,POCUS record,conditional,M4+,low,Same rule as above
+wheeze,lung sounds,lung sounds,ePCR or recording,conditional,M5+,low,Only if recorded by T
+crackles,lung sounds,lung sounds,ePCR or recording,conditional,M5+,low,
+diminished air entry,lung sounds,lung sounds,ePCR or recording,conditional,M5+,low,
+silent chest,lung sounds,lung sounds,ePCR or recording,conditional,M5+,low,
+point-of-care pH,blood gas,blood test,point-of-care device,conditional,M6,low,Record arterial or venous sample type; only if resulted by T
+point-of-care PCO2,blood gas,blood test,point-of-care device,conditional,M6,low,Arterial and venous values are not interchangeable
+point-of-care lactate,blood gas,blood test,point-of-care device,conditional,M6,low,
+point-of-care HCO3,blood gas,blood test,point-of-care device,conditional,M6,low,
+point-of-care glucose,blood gas,blood test,point-of-care device,conditional,M6,low,
+NEWS2 score,reference score,derived,computed from M1 variables,yes,M0 only,low,Reference comparator; not a predictor in M1 to M6
+ED triage category,hospital,hospital,ED record,no,excluded,high,Recorded after T
+ED blood gas,hospital,hospital,ED record,no,secondary outcome only,high,Used only for the secondary physiological outcome
+NIV or CPAP or BiPAP after T,outcome,outcome,ePCR or ED record,no,outcome,high,Component of the primary outcome
+intubation or invasive ventilation after T,outcome,outcome,ePCR or ED record,no,outcome,high,Component of the primary outcome
+interventions after T,interventions,interventions,ePCR or ED record,no,excluded,high,Treatment after T leaks the outcome
+hospital diagnosis codes,hospital,hospital,hospital record,no,excluded,high,Coded after admission
+ICU admission,hospital,hospital,hospital record,no,excluded,high,Downstream of the outcome
+disposition,hospital,hospital,hospital record,no,excluded,high,Downstream of the outcome
+transport duration,logistics,logistics,ePCR,no,excluded,medium,Not known at T

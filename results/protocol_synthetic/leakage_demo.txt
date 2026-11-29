@@ -1,0 +1,10 @@
+Planted leakage demonstration (synthetic data)
+Feature set: M2 + leak_niv_after_T (NIV started after the prediction time)
+
+Validator verdict: REJECTED by the validator:
+Leakage check failed:
+  leak_niv_after_T: 'NIV or CPAP or BiPAP after T' is not available by the prediction time
+
+Cross-validated C-statistic, M2 clean : 0.784
+Cross-validated C-statistic, M2 + leak: 1.000
+If the validator is bypassed, the leaked model looks excellent and is useless.

@@ -1,0 +1,5 @@
+scenario,n_generated,reps,mean_events,mean_delta_A,mean_ci_width_A,claim_rate_rule_A,mean_delta_B,mean_ci_width_B,claim_rate_rule_B
+null (no true improvement),3000,60,442.8,-0.0009,0.0034,0.033,-0.0012,0.0058,0.0
+planted signal,1500,60,223.6,0.0062,0.0088,0.55,0.0048,0.0217,0.05
+planted signal,3000,60,446.2,0.0078,0.0047,0.967,0.0071,0.0143,0.417
+planted signal,6000,40,885.3,0.0083,0.0023,1.0,0.0079,0.0098,0.925
