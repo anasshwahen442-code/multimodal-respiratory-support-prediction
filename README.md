@@ -30,6 +30,15 @@ POCUS, lung sounds, and point-of-care blood tests are secondary, exploratory que
 
 The synthetic generator plants the relationships (see `src/synth_cohort.py`), so the numbers show that the code works, **not** that any modality helps real patients. Run `pytest` to execute the leakage tests.
 
+## Quick start (Windows PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-protocol.txt
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts\run_protocol_models.py
+```
+
 ## Clinical safety boundary
 
 This is a research prototype. Its output is a risk estimate for clinician review. It is not a medication recommender, an autonomous ventilator controller, or a diagnostic replacement.
@@ -91,6 +100,7 @@ docs/label_and_leakage_policy.md
 docs/multimodal_governance.md
 data/schema/*.csv
 scripts/run_protocol_models.py
+scripts/simulate_operating_characteristics.py
 scripts/sample_size_pmsampsize.R
 scripts/generate_synthetic_data.py
 scripts/validate_schema.py
@@ -101,6 +111,7 @@ src/feature_groups.py
 src/README.md
 tests/test_leakage.py
 results/protocol_synthetic/
+results/protocol_synthetic_device_shift/
 notebooks/README.md
 results/README.md
 requirements.txt
