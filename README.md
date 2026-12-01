@@ -14,10 +14,20 @@ POCUS, lung sounds, and point-of-care blood tests are secondary, exploratory que
 |---|---|
 | [Statistical analysis plan](docs/statistical_analysis_plan.md) | Question, population, prediction time, outcome, models, validation, metrics, sensitivity analyses |
 | [Predictor timing table](docs/predictor_timing_table.csv) | Which variable is available before the prediction time, and which would leak the outcome |
+| [Data audit checklist](docs/data_audit_checklist.md) | Minimum dataset, audit measures, and go/no-go gates for any data source |
+| [Data audit checklist](docs/data_audit_checklist.md) | Minimum dataset, audit measures, and go/no-go gates for any data source |
 | [Protocol pipeline](scripts/run_protocol_models.py) and [tests](tests/test_leakage.py) | Leakage validator, M0 to M6 comparison, planted-leakage demo |
 | [Sample-size script](scripts/sample_size_pmsampsize.R) | Required number of patients and events (inputs are placeholders until confirmed from the literature) |
 | [Label and leakage policy](docs/label_and_leakage_policy.md) | Rules for outcome definition and leakage prevention |
 | [Governance](docs/multimodal_governance.md) | What may and may not be committed to this repository |
+
+## Data status and staged scope
+
+No patient-level data have been accessed, and data access has not yet been secured. The project is staged and data-first:
+
+- **Phase 0:** audit candidate data sources against [docs/data_audit_checklist.md](docs/data_audit_checklist.md) (coverage, completeness, timestamps, linkage to hospital outcomes, event counts). No modelling starts until a source passes.
+- **Primary question:** uses only variables that ambulance records and monitors typically hold (history, repeated observations, ECG, capnography).
+- **Optional extensions:** POCUS, lung sounds, and point-of-care blood gas, only if the data exist.
 
 ## Synthetic demonstration (workflow checks only)
 
